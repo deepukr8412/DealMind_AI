@@ -10,6 +10,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
+const dns = require("dns");
 
 // Config imports
 const connectDB = require('./src/config/db');
@@ -28,6 +29,9 @@ const initializeSocket = require('./src/services/socketHandler');
 // Initialize Express app
 const app = express();
 const server = http.createServer(app);
+
+//dns issue
+dns.setServers(["1.1.1.1","8.8.8.8"]);
 
 // Initialize Socket.IO
 const io = new Server(server, {
